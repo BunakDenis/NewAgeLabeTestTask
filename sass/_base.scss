@@ -11,6 +11,7 @@
 
 :root {
   --main-background-color: #ededed;
+  --main-font-family: 'Roboto', sans-serif;
 }
 
 body {
@@ -197,64 +198,95 @@ body #navbar {
 }
 
 body #form-wrapper {
-  width: 100%;
-  height: auto;
-
-  margin-top: f.rem(30);
-  padding: 0 f.rem(80);
-
-  #form-container {
-    background-color: #cccccc;
-  }
-
-  form {
-    @include mixins.flex(column, $gap: f.rem(10));
-    width: 20%;
-    height: 100%;
-
-    font-family: "Roboto" sans-serif;
-
-    padding: f.rem(10) f.rem(20);
-
-    h2 {
-      font-size: f.rem(20);
-      font-weight: 300;
+    width: 100%;
+    height: auto;
+  
+    margin-top: f.rem(30);
+    padding: 0 f.rem(80);
+  
+    #form-container {
+      background-color: #cccccc;
     }
-
-    .form-element-item {
-      @include mixins.flex(column, $gap: f.rem(5));
-
-      label {
-        font-size: f.rem(16);
+  
+    form {
+      @include mixins.flex(row, wrap, $gap: f.rem(10));
+      width: 100%;
+      width: f.rem(400);
+      box-sizing: border-box;
+  
+      font-family: var(--main-font-family);
+      padding: f.rem(10) f.rem(20);
+  
+      h2 {
+        font-family: "Roboto", sans-serif;
+        font-size: f.rem(22);
+        font-weight: 300;
+        flex: 0 0 100%;
+        margin: 0 0 f.rem(8) 0;
       }
-
-      input {
-        height: f.rem(25);
-        border: 2px #000000 solid;
+  
+      .form-element-item {
+        @include mixins.flex(column, $gap: f.rem(5));
+        box-sizing: border-box;
+  
+        flex: 0 0 calc(50% - (#{f.rem(10)} / 2));
+        min-width: 0;
+  
+        &:first-of-type {
+          flex: 0 0 100%;
+        }
+  
+        label {
+          display: block;
+          font-size: f.rem(16);
+          font-weight: 300;
+          margin-bottom: f.rem(4);
+        }
+  
+        input {
+          width: 100%;
+          height: f.rem(25);
+          box-sizing: border-box;
+          border: 2px #000000 solid;
+          padding: f.rem(6);
+          font-size: f.rem(14);
+        }
+      }
+  
+      #form-btn {
+        width: 70%;
+        height: f.rem(40);
+        margin-top: f.rem(8);
+  
+        font-size: f.rem(18);
+        text-transform: uppercase;
+        cursor: pointer;
+  
+        color: #fff;
+        background-color: #006c86;
+        border: none;
+        border-radius: f.rem(5);
+  
+        @include mixins.transition-all-04-in-out((background-color));
+  
+        &:hover {
+          background-color: #0a4352;
+        }
+      }
+  
+      /* Responsive: на узких экранах — 1 элемент в строку */
+      @media (max-width: 600px) {
+        @include mixins.flex(column, wrap, $gap: f.rem(10));
+  
+        .form-element-item,
+        .form-element-item:first-of-type {
+          flex: 0 0 100%;
+        }
+  
+        #form-btn {
+          height: f.rem(44);
+        }
       }
     }
-
-    #form-btn {
-      width: f.rem(200);
-      height: f.rem(30);
-
-      font-size: f.rem(18);
-
-      text-transform: uppercase;
-
-      cursor: pointer;
-
-      color: #fff;
-      background-color: #006c86;
-
-      border: none;
-      border-radius: f.rem(5);
-
-      @include mixins.transition-all-04-in-out((background-color));
-
-      &:hover {
-        background-color: #0a4352;
-      }
-    }
-  }
 }
+  
