@@ -1,0 +1,260 @@
+@use "mixins" as mixins;
+@use "functions" as f;
+
+@import url(https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --main-background-color: #ededed;
+}
+
+body {
+  font-size: 16px;
+
+  width: 100%;
+  height: auto;
+
+  padding: 0;
+  margin: 0;
+
+  @include mixins.flex-center(column);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  color: #000000;
+  background-color: var(--main-background-color);
+}
+
+body #language-bar {
+  @include mixins.flex-center(column);
+
+  padding: f.rem(10) f.rem(80);
+
+  width: 100%;
+  height: auto;
+
+  background-color: #fff;
+
+  @include mixins.box-shadow(0, f.rem(3), f.rem(6));
+
+  #language-bar-container {
+    @include mixins.flex(row, $gap: f.rem(10));
+
+    justify-content: flex-end;
+    align-items: center;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    label {
+      display: inline-block;
+
+      padding: f.rem(8) f.rem(8);
+
+      cursor: pointer;
+
+      border-radius: f.rem(6);
+
+      color: #000000;
+      background-color: #f7f7f7;
+
+      transition: all 0.2s ease;
+    }
+
+    input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+
+      &:checked + label {
+        background: #5f5f5f;
+        color: #fff;
+      }
+    }
+  }
+}
+
+body #logo-and-link-bar {
+  @include mixins.flex-center(row, $gap: f.rem(50));
+
+  width: 100%;
+
+  padding: f.rem(10) f.rem(80);
+
+  #site-logo-wrapper {
+    position: relative;
+    width: 40%;
+    height: f.rem(150);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: -30px;
+
+    #site-logo {
+      box-sizing: content-box;
+      justify-self: start;
+      align-self: start;
+
+      width: 60%;
+      height: 100%;
+
+      object-fit: cover;
+      border-radius: 50%;
+      border: 50% red solid;
+
+      margin-bottom: -30px;
+    }
+  }
+
+  #link-bar-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    column-gap: 0;
+    row-gap: f.rem(10);
+
+    align-self: center;
+    justify-self: center;
+
+    width: 60%;
+
+    .link-bar-item {
+      width: calc(100% / 3 - f.rem(10));
+
+      @include mixins.flex(row, $gap: f.rem(5));
+    }
+
+    i {
+      color: #857d7d;
+      transform: rotate(160deg);
+
+      align-self: flex-start;
+    }
+
+    a {
+      font-size: f.rem(18);
+
+      color: #000000;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      @include mixins.transition-all-04-in-out((color));
+
+      &:hover {
+        color: #026c86;
+      }
+    }
+  }
+}
+
+body #navbar {
+  width: 100%;
+
+  padding: 0 f.rem(80);
+
+  #navbar-container {
+    @include mixins.flex-center(row);
+    border-bottom: 5px #fff solid;
+  }
+
+  .navbar-link {
+    flex: 1 1 auto;
+
+    font-size: f.rem(24);
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    color: #fff;
+    background-color: #616161;
+
+    padding: f.rem(10) f.rem(30);
+
+    border-right: 1px #fff solid;
+
+    @include mixins.transition-all-04-in-out((background-color));
+
+    &:nth-last-of-type(1) {
+      border-right: none;
+    }
+
+    &:hover {
+      background-color: #a8a8a8;
+    }
+  }
+}
+
+body #form-wrapper {
+  width: 100%;
+  height: auto;
+
+  margin-top: f.rem(30);
+  padding: 0 f.rem(80);
+
+  #form-container {
+    background-color: #cccccc;
+  }
+
+  form {
+    @include mixins.flex(column, $gap: f.rem(10));
+    width: 20%;
+    height: 100%;
+
+    font-family: "Roboto" sans-serif;
+
+    padding: f.rem(10) f.rem(20);
+
+    h2 {
+      font-size: f.rem(20);
+      font-weight: 300;
+    }
+
+    .form-element-item {
+      @include mixins.flex(column, $gap: f.rem(5));
+
+      label {
+        font-size: f.rem(16);
+      }
+
+      input {
+        height: f.rem(25);
+        border: 2px #000000 solid;
+      }
+    }
+
+    #form-btn {
+      width: f.rem(200);
+      height: f.rem(30);
+
+      font-size: f.rem(18);
+
+      text-transform: uppercase;
+
+      cursor: pointer;
+
+      color: #fff;
+      background-color: #006c86;
+
+      border: none;
+      border-radius: f.rem(5);
+
+      @include mixins.transition-all-04-in-out((background-color));
+
+      &:hover {
+        background-color: #0a4352;
+      }
+    }
+  }
+}

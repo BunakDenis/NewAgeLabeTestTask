@@ -1,0 +1,199 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'functions' as f;
+
+@mixin flex-center($direction: row, $wrap: nowrap, $gap: 0) {
+  display: flex;
+  flex-flow: $direction;
+  flex-wrap: $wrap;
+  gap: $gap;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex($direction: row, $wrap: nowrap, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  flex-wrap: $wrap;
+  gap: $gap;
+}
+
+@mixin showElement() {
+  visibility: visible;
+  opacity: 1;
+
+  pointer-events: all;
+}
+
+@mixin hideElement() {
+  visibility: hidden;
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+@mixin background-image-styles($image-url: './../images/Cabinet-bacground-picture-v2.png') {
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  background-image: url($image-url);
+  background-size: cover;
+
+  z-index: var(--z-index-for-background-media);
+}
+
+@mixin border-round(
+  $radius: 10px,
+  $border-width: 1px,
+  $color: var(--btn-background-color)
+) {
+  border-radius: $radius;
+  border: $border-width solid $color;
+}
+
+@mixin box-shadow(
+  $offset-x: 0,
+  $offset-y: 0,
+  $blur-radius: 0,
+  $shadow-color: rgba(0, 0, 0, 0.1)
+) {
+  box-shadow: $offset-x $offset-y $blur-radius $shadow-color;
+}
+
+@mixin font-properties(
+$font-size: f.rem(20),
+$font-weight: 100,
+$font-style: normal
+) {
+  font-size: $font-size !important;
+  font-weight: $font-weight !important;
+  font-optical-sizing: auto !important;
+  font-style: $font-style !important;
+}
+
+@mixin font-for-title(
+  $font-size: f.rem(20),
+  $font-weight: 100,
+  $font-style: normal
+) {
+  font-family: Roboto !important;
+  @include font-properties($font-size, $font-weight, $font-style)
+}
+
+@mixin font-for-content(
+  $font-size: 1.2em,
+  $font-weight: 400,
+  $font-style: normal
+) {
+  font-family: Arial !important;
+  @include font-properties($font-size, $font-weight, $font-style)
+}
+
+@mixin transition-all-04-in-out(
+  $property: (),
+  $timing-function: ease-in-out,
+  $duration: 0.4s,
+  $delay: 0
+) {
+  @if $property {
+    transition-property: $property;
+    -o-transition-property: $property;
+    -webkit-transition-property: $property;
+  } @else {
+    transition-property: all;
+    -o-transition-property: all;
+    -webkit-transition-property: all;
+  }
+
+  transition-timing-function: $timing-function;
+  -o-transition-timing-function: $timing-function;
+  -webkit-transition-timing-function: $timing-function;
+
+  transition-duration: $duration;
+  -o-transition-duration: $duration;
+  -webkit-transition-duration: $duration;
+
+  @if $delay != 0 {
+    transition-delay: $delay;
+    -o-transition-delay: $delay;
+    -webkit-transition-delay: $delay;
+  }
+}
+
+@mixin button(
+  $height: f.rem(25),
+  $width: auto,
+  $background-color: var(--btn-background-color),
+  $color: var(--btn-color),
+  $font-weight: 600,
+  $border-radius: 3px,
+  $border-width: 2px,
+  $border-style: solid,
+  $border-color: transparent
+) {
+  @include flex-center();
+
+  height: $height;
+  width: $width;
+
+  margin: f.rem(20) f.rem(5) 0 f.rem(5);
+
+  background: $background-color;
+
+  color: $color;
+  font-weight: $font-weight;
+
+  padding: f.rem(12) f.rem(10);
+
+  cursor: pointer;
+
+  border-radius: f.rem(3);
+
+  border: f.rem(2) solid transparent;
+  @include transition-all-04-in-out((color, background-color, border-color));
+}
+
+@mixin button-hover(
+  $background-color: var(--btn-hover-background-color),
+  $color: var(--btn-hover-color),
+  $border-color: var(--btn-hover-color)
+) {
+  background-color: $background-color !important;
+  color: $color !important;
+  border-color: $border-color !important;
+}
+
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+
+@mixin respond($bp) {
+  @media (max-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin respond-between($from, $to) {
+  $min: map.get($breakpoints, $from);
+  $max: map.get($breakpoints, $to);
+
+  @if $min == null or $max == null {
+    @error "❌ Breakpoint not found in \$breakpoints map. Got `#{$from}` and `#{$to}`.";
+  }
+
+  // Увеличиваем нижний порог на 1px, уменьшаем верхний на 1px
+  @media (min-width: calc(#{$min} + 1px)) and (max-width: calc(#{$max} - 1px)) {
+    @content;
+  }
+}
