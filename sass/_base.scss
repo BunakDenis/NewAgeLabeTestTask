@@ -9,10 +9,14 @@
   box-sizing: border-box;
 }
 
-:root {
-  --main-background-color: #ededed;
-  --main-font-family: 'Roboto', sans-serif;
-}
+
+$main-background-color: #ededed;
+$main-font-family: "Roboto", sans-serif;
+$additional-font-family: 'Arial' sans-serif;
+$logo-width: f.rem(320);
+$logo-height: f.rem(100);
+$logo-x: f.rem(10);
+
 
 body {
   font-size: 16px;
@@ -29,11 +33,12 @@ body {
   overflow-x: hidden;
 
   color: #000000;
-  background-color: var(--main-background-color);
+  background-color: $main-background-color;
 }
 
 body #language-bar {
   @include mixins.flex-center(column);
+  position: relative;
 
   padding: f.rem(10) f.rem(80);
 
@@ -43,6 +48,19 @@ body #language-bar {
   background-color: #fff;
 
   @include mixins.box-shadow(0, f.rem(3), f.rem(6));
+  
+
+  &::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-#{$logo-height/ 1.6 });
+  left: f.rem(80);
+  width: f.rem(380);
+  height: f.rem(110);
+  background-color: $main-background-color;
+  border-radius: 50% / 48%;
+  z-index: 2;
+  }
 
   #language-bar-container {
     @include mixins.flex(row, $gap: f.rem(10));
@@ -94,27 +112,30 @@ body #logo-and-link-bar {
   #site-logo-wrapper {
     position: relative;
     width: 40%;
-    height: f.rem(150);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: -30px;
+    height: 100%;
 
     #site-logo {
-      box-sizing: content-box;
-      justify-self: start;
-      align-self: start;
+      position: absolute;
 
-      width: 60%;
-      height: 100%;
+      top: calc(-#{f.rem(80)});
+      left: f.rem(30);
 
-      object-fit: cover;
-      border-radius: 50%;
-      border: 50% red solid;
+      width: $logo-width;
+      height: $logo-height;
 
-      margin-bottom: -30px;
+      background-color: #969696;
+      color: #fff;
+      font-family: $additional-font-family;
+      font-size: f.rem(40);
+      font-weight: 700;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50% / 48%;
+      z-index: 10;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
     }
   }
 
@@ -198,95 +219,94 @@ body #navbar {
 }
 
 body #form-wrapper {
+  width: 100%;
+  height: auto;
+
+  margin-top: f.rem(30);
+  padding: 0 f.rem(80);
+
+  #form-container {
+    background-color: #cccccc;
+  }
+
+  form {
+    @include mixins.flex(row, wrap, $gap: f.rem(10));
     width: 100%;
-    height: auto;
-  
-    margin-top: f.rem(30);
-    padding: 0 f.rem(80);
-  
-    #form-container {
-      background-color: #cccccc;
+    width: f.rem(400);
+    box-sizing: border-box;
+
+    font-family: $main-font-family;
+    padding: f.rem(10) f.rem(20);
+
+    h2 {
+      font-family: "Roboto", sans-serif;
+      font-size: f.rem(22);
+      font-weight: 300;
+      flex: 0 0 100%;
+      margin: 0 0 f.rem(8) 0;
     }
-  
-    form {
-      @include mixins.flex(row, wrap, $gap: f.rem(10));
-      width: 100%;
-      width: f.rem(400);
+
+    .form-element-item {
+      @include mixins.flex(column, $gap: f.rem(5));
       box-sizing: border-box;
-  
-      font-family: var(--main-font-family);
-      padding: f.rem(10) f.rem(20);
-  
-      h2 {
-        font-family: "Roboto", sans-serif;
-        font-size: f.rem(22);
-        font-weight: 300;
+
+      flex: 0 0 calc(50% - (#{f.rem(10)} / 2));
+      min-width: 0;
+
+      &:first-of-type {
         flex: 0 0 100%;
-        margin: 0 0 f.rem(8) 0;
       }
-  
-      .form-element-item {
-        @include mixins.flex(column, $gap: f.rem(5));
+
+      label {
+        display: block;
+        font-size: f.rem(16);
+        font-weight: 300;
+        margin-bottom: f.rem(4);
+      }
+
+      input {
+        width: 100%;
+        height: f.rem(25);
         box-sizing: border-box;
-  
-        flex: 0 0 calc(50% - (#{f.rem(10)} / 2));
-        min-width: 0;
-  
-        &:first-of-type {
-          flex: 0 0 100%;
-        }
-  
-        label {
-          display: block;
-          font-size: f.rem(16);
-          font-weight: 300;
-          margin-bottom: f.rem(4);
-        }
-  
-        input {
-          width: 100%;
-          height: f.rem(25);
-          box-sizing: border-box;
-          border: 2px #000000 solid;
-          padding: f.rem(6);
-          font-size: f.rem(14);
-        }
-      }
-  
-      #form-btn {
-        width: 70%;
-        height: f.rem(40);
-        margin-top: f.rem(8);
-  
-        font-size: f.rem(18);
-        text-transform: uppercase;
-        cursor: pointer;
-  
-        color: #fff;
-        background-color: #006c86;
-        border: none;
-        border-radius: f.rem(5);
-  
-        @include mixins.transition-all-04-in-out((background-color));
-  
-        &:hover {
-          background-color: #0a4352;
-        }
-      }
-  
-      /* Responsive: на узких экранах — 1 элемент в строку */
-      @media (max-width: 600px) {
-        @include mixins.flex(column, wrap, $gap: f.rem(10));
-  
-        .form-element-item,
-        .form-element-item:first-of-type {
-          flex: 0 0 100%;
-        }
-  
-        #form-btn {
-          height: f.rem(44);
-        }
+        border: 2px #000000 solid;
+        padding: f.rem(6);
+        font-size: f.rem(14);
       }
     }
+
+    #form-btn {
+      width: 70%;
+      height: f.rem(40);
+      margin-top: f.rem(8);
+
+      font-size: f.rem(18);
+      text-transform: uppercase;
+      cursor: pointer;
+
+      color: #fff;
+      background-color: #006c86;
+      border: none;
+      border-radius: f.rem(5);
+
+      @include mixins.transition-all-04-in-out((background-color));
+
+      &:hover {
+        background-color: #0a4352;
+      }
+    }
+
+    /* Responsive: на узких экранах — 1 элемент в строку */
+    @media (max-width: 600px) {
+      @include mixins.flex(column, wrap, $gap: f.rem(10));
+
+      .form-element-item,
+      .form-element-item:first-of-type {
+        flex: 0 0 100%;
+      }
+
+      #form-btn {
+        height: f.rem(44);
+      }
+    }
+  }
 }
-  
