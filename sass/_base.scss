@@ -11,7 +11,7 @@
 
 $main-background-color: #ededed;
 $main-font-family: "Roboto", sans-serif;
-$additional-font-family: "Arial" sans-serif;
+$additional-font-family: Arial;
 $logo-width: f.rem(320);
 $logo-height: f.rem(100);
 $logo-x: f.rem(10);
@@ -38,7 +38,7 @@ body #language-bar {
   @include mixins.flex-center(column);
   position: relative;
 
-  padding: f.rem(10) f.rem(80);
+  @include mixins.padding-wrapper();
 
   width: 100%;
   height: auto;
@@ -49,6 +49,7 @@ body #language-bar {
 
   &::after {
     content: "";
+    display: block;
     position: absolute;
     bottom: calc(-#{$logo-height/ 1.6});
     left: f.rem(80);
@@ -74,7 +75,9 @@ body #language-bar {
     label {
       display: inline-block;
 
-      padding: f.rem(8) f.rem(8);
+      font-family: $additional-font-family;
+
+      padding: f.rem(8) f.rem(10);
 
       cursor: pointer;
 
@@ -97,6 +100,12 @@ body #language-bar {
       }
     }
   }
+
+  @include mixins.respond-between(null, md) {
+    &::after {
+      display: none;
+    }
+  }
 }
 
 body #logo-and-link-bar {
@@ -104,11 +113,12 @@ body #logo-and-link-bar {
 
   width: 100%;
 
-  padding: f.rem(10) f.rem(80);
+  @include mixins.padding-wrapper();
 
   #site-logo-wrapper {
+    display: block;
     position: relative;
-    width: 40%;
+    width: 20%;
     height: 100%;
 
     #site-logo {
@@ -133,22 +143,54 @@ body #logo-and-link-bar {
       border-radius: 50% / 48%;
       z-index: 10;
       box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+
+      @include mixins.respond-between(null, md) {
+        position: static;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+
+        border-radius: 0;
+      }
+
+      @include mixins.respond-between(md, lg) {
+        top: calc(-#{f.rem(40)});
+        left: f.rem(70);
+
+      }
+    }
+
+    @include mixins.respond-between(null, md) {
+      @include mixins.flex-center(column);
+      width: 100%;
+
+      justify-content: center;
+      align-content: center;
+
+      margin-top: f.rem(20);
+    }
+
+    @include mixins.respond-between(md, lg) {
+      width: 100%;
     }
   }
 
   #link-bar-wrapper {
     display: grid;
-    grid-template-columns: repeat(3, f.rem(300));
+    grid-template-columns: repeat(3, f.rem(400));
+    row-gap: 1rem;
     column-gap: 3rem;
 
     align-self: center;
     justify-content: end;
 
-    width: 60%;
+    width: 80%;
+
+    margin-top: f.rem(100);
 
     .link-bar-item {
-      //flex: 0 0 calc((100% - (2 * f.rem(10))) / 3);
-
       @include mixins.flex(row, $gap: f.rem(5));
     }
 
@@ -160,7 +202,8 @@ body #logo-and-link-bar {
     }
 
     a {
-      font-size: f.rem(18);
+      font-family: $additional-font-family;
+      font-size: f.rem(20);
 
       color: #000000;
       text-decoration: none;
@@ -172,43 +215,120 @@ body #logo-and-link-bar {
         color: #026c86;
       }
     }
+
+    @include mixins.respond-between(null, md) {
+      @include mixins.flex(column, $gap: f.rem(10));
+
+      width: 100%;
+
+      justify-content: start;
+      align-items: start;
+    }
+
+    @include mixins.respond-between(md, lg) {
+      grid-template-columns: repeat(2, 1fr);
+
+      width: 100%;
+
+      justify-content: start;
+      align-items: start;
+    }
+  }
+
+  @include mixins.respond-between(null, lg) {
+    @include mixins.flex(column, $gap: f.rem(10));
   }
 }
+
+$navbar-background-color: #616161;
 
 body #navbar {
   width: 100%;
 
-  padding: 0 f.rem(80);
+  @include mixins.padding-wrapper();
 
   #navbar-container {
     @include mixins.flex-center(row);
     border-bottom: 5px #fff solid;
-  }
 
-  .navbar-link {
-    flex: 1 1 auto;
+    .navbar-link {
+      display: block;
+      flex: 1 1 auto;
 
-    font-size: f.rem(24);
-    font-weight: 100 !important;
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
+      font-size: f.rem(24);
+      font-weight: 100 !important;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
 
-    color: #fff;
-    background-color: #616161;
+      color: #fff;
+      background-color: $navbar-background-color;
 
-    padding: f.rem(10) f.rem(30);
+      padding: f.rem(10) f.rem(30);
 
-    border-right: 1px #fff solid;
+      border-right: 1px #fff solid;
 
-    @include mixins.transition-all-04-in-out((background-color));
+      @include mixins.transition-all-04-in-out((background-color));
 
-    &:nth-last-of-type(1) {
-      border-right: none;
+      &:nth-last-of-type(1) {
+        border-right: none;
+      }
+
+      &:hover {
+        background-color: #a8a8a8;
+      }
+
+      @include mixins.respond-between(null, lg) {
+        display: none;
+      }
     }
 
-    &:hover {
-      background-color: #a8a8a8;
+    #navbar-menu-icon {
+      display: none;
+      font-size: f.rem(26);
+
+      color: #fff;
+
+      margin: 0;
+      padding: 0;
+
+      @include mixins.respond-between(null, lg) {
+        display: inline-block;
+      }
+    }
+
+    #navbar-menu-title {
+      display: none;
+
+      font-size: f.rem(20);
+      text-transform: uppercase;
+      text-align: center;
+
+      color: #fff;
+
+      margin: 0;
+      padding: 0;
+
+      margin-block-start: 0;
+      margin-block-end: 0;
+
+      @include mixins.respond-between(null, lg) {
+        display: inline-block;
+      }
+    }
+
+    @include mixins.respond-between(null, lg) {
+      gap: f.rem(20);
+      width: 100%;
+      height: f.rem(50);
+
+      justify-content: start;
+      align-content: center;
+      align-items: center;
+
+      padding: f.rem(5) f.rem(20);
+
+      background-color: $navbar-background-color;
     }
   }
 }
@@ -219,11 +339,14 @@ body #form-wrapper {
   height: auto;
 
   margin-top: f.rem(30);
-  padding: 0 f.rem(80);
+  @include mixins.padding-wrapper();
 
   #form-container {
     @include mixins.flex(row, $gap: f.rem(10));
+
     width: 100%;
+    height: auto;
+
     background-color: #cccccc;
 
     form {
@@ -237,7 +360,7 @@ body #form-wrapper {
 
       h2 {
         font-family: "Roboto", sans-serif;
-        font-size: f.rem(22);
+        font-size: f.rem(30);
         font-weight: 300;
         flex: 0 0 100%;
         margin: 0 0 f.rem(8) 0;
@@ -256,14 +379,14 @@ body #form-wrapper {
 
         label {
           display: block;
-          font-size: f.rem(16);
+          font-size: f.rem(20);
           font-weight: 300;
           margin-bottom: f.rem(4);
         }
 
         input {
           width: 100%;
-          height: f.rem(25);
+          height: f.rem(40);
           box-sizing: border-box;
           border: 2px #000000 solid;
           padding: f.rem(6);
@@ -277,19 +400,31 @@ body #form-wrapper {
         &:hover {
           @include mixins.button-hover();
         }
+
+        @include mixins.respond-between(null, md) {
+          width: 40%;
+
+          padding: 0;
+        }
+      }
+
+      @include mixins.respond-between(null, md) {
+        width: 100%;
+
+        padding: 0;
       }
     }
 
-    .form-additional-info-wrapper {
+    #form-additional-info-wrapper {
       @include mixins.flex-center(column);
 
       width: f.rem(500);
       height: 100%;
 
-      margin: f.rem(10) f.rem(30);
-      padding: f.rem(10) f.rem(30);
+      margin: 0;
+      padding: f.rem(10) f.rem(40);
 
-      .form-additional-info-container {
+      #form-additional-info-container {
         @include mixins.flex(column, $gap: f.rem(10));
 
         align-items: center;
@@ -298,6 +433,7 @@ body #form-wrapper {
         width: 100%;
         height: auto;
 
+        margin: 0 auto;
         padding: f.rem(20) f.rem(20);
 
         background-color: #eeeeee;
@@ -325,37 +461,72 @@ body #form-wrapper {
           @include mixins.button();
 
           margin-bottom: f.rem(5);
+
+          @include mixins.respond-between(null, md) {
+            width: f.rem(200);
+          }
+        }
+
+        @include mixins.respond-between(null, md) {
+          align-items: start;
+          background-color: #f6f6f6;
         }
       }
+
+      @include mixins.respond-between(null, md) {
+        padding: 0;
+
+        width: 100%;
+      }
+    }
+
+    @include mixins.respond-between(null, md) {
+      @include mixins.flex(column, $gap: f.rem(10));
+
+      background-color: transparent;
     }
   }
 }
 
-body #article-wrapper {
+body #articles-wrapper {
   @include mixins.flex(row);
 
   width: 100%;
   height: auto;
 
   margin: f.rem(30) 0;
-  padding: 0 f.rem(80);
+  @include mixins.padding-wrapper();
 
-  #article-container {
-    @include mixins.flex(row, wrap, $gap: f.rem(30));
+  #articles-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: f.rem(30);
+    width: 100%;
 
     article {
-      flex: 0 0 calc((100% - (2 * f.rem(30))) / 3);
-
       @include mixins.flex(column);
 
       font-family: $main-font-family;
 
       cursor: pointer;
 
+      img {
+        border-top-left-radius: f.rem(10);
+        border-top-right-radius: f.rem(10);
+
+        @include mixins.respond-between(null, md) {
+          width: 100%;
+          height: f.rem(200);
+        }
+      }
+
       .article-info-container {
         @include mixins.flex(column);
 
         padding: f.rem(20) f.rem(20);
+
+        border-bottom-left-radius: f.rem(10);
+        border-bottom-right-radius: f.rem(10);
 
         background-color: #fff;
 
@@ -373,13 +544,21 @@ body #article-wrapper {
         }
       }
     }
+
+    @include mixins.respond-between(null, md) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+        @include mixins.respond-between(md, lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 }
 
 body #image-wrapper {
   width: 100%;
   margin: f.rem(30) 0;
-  padding: 0 f.rem(80);
+  @include mixins.padding-wrapper();
 
   #image-container {
     display: grid;
@@ -394,6 +573,115 @@ body #image-wrapper {
       object-fit: cover;
 
       cursor: pointer;
+
+      @include mixins.respond-between(null, md) {
+        &:nth-child(n + 5) {
+          display: none;
+        }
+      }
+
+      @include mixins.respond-between(md, lg) {
+        &:nth-child(n + 7) {
+          display: none;
+        }
+      }
+    }
+
+    @include mixins.respond-between(null, md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mixins.respond-between(md, lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  #img-more-btn {
+    display: none;
+
+    font-family: $additional-font-family;
+    font-size: f.rem(30);
+    font-weight: 600;
+    color: #006c86;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    margin-top: f.rem(50);
+
+    @include mixins.respond-between(null, lg) {
+      display: block;
+    }
+  }
+}
+
+$padding-top: f.rem(80);
+$padding-inline: f.rem(30);
+$padding-bottom: f.rem(40);
+$groove-h: f.rem(5);
+$groove-offset-top: calc($padding-top - f.rem(30));
+$groove-highlight: rgba(255, 255, 255, 0.1);
+$groove-shadow: rgba(0, 0, 0, 0.14);
+$panel-bg: #fff;
+$panel-bg-2: #cccccc;
+
+body #list-wrapper {
+  @include mixins.flex(row);
+
+  width: 100%;
+  height: auto;
+
+  margin: f.rem(30) 0;
+  @include mixins.padding-wrapper();
+
+  #list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: f.rem(40) f.rem(60);
+
+    position: relative;
+
+    width: 100%;
+
+    border-radius: f.rem(10);
+
+    padding: $padding-top $padding-inline $padding-bottom $padding-inline;
+
+    background-color: #727272;
+
+    @include mixins.list-groove();
+
+    .list-item {
+      height: f.rem(80);
+
+      background-color: #fff;
+
+      &:nth-child(-n + 3) {
+        background: $panel-bg;
+      }
+
+      &:nth-child(n + 4) {
+        background: $panel-bg-2;
+      }
+
+      &:nth-child(4),
+      &:nth-child(6) {
+        position: relative;
+        @include mixins.list-groove($top: f.rem(100), $left: 0, $width: 100%);
+      }
+
+      &:nth-child(5) {
+        position: relative;
+        @include mixins.list-groove(
+          $top: f.rem(100),
+          $left: -2.5%,
+          $width: 105%
+        );
+      }
+    }
+
+    @include mixins.respond-between(null, lg) {
+      grid-template-columns: repeat(1, 1fr);
     }
   }
 }

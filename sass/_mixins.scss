@@ -32,23 +32,13 @@
   pointer-events: none;
 }
 
-@mixin background-image-styles(
-  $image-url: "./../images/Cabinet-bacground-picture-v2.png"
-) {
-  position: absolute;
+@mixin padding-wrapper() {
+  padding: f.rem(10) f.rem(80);
 
-  top: 0;
-  left: 0;
+  @include respond-between(null, lg) {
+    padding: f.rem(10) f.rem(40);
+  }
 
-  width: 100%;
-  height: 100%;
-
-  overflow: visible;
-
-  background-image: url($image-url);
-  background-size: cover;
-
-  z-index: var(--z-index-for-background-media);
 }
 
 @mixin border-round(
@@ -156,19 +146,62 @@
   @include transition-all-04-in-out((color, background-color, border-color));
 }
 
-@mixin button-hover(
-  $background-color: #0a4352,
-  $color: #fff,
-) {
+@mixin button-hover($background-color: #0a4352, $color: #fff) {
   background-color: $background-color;
   color: $color;
 }
 
+@mixin list-groove(
+  $padding-inline: f.rem(30),
+  $width: calc(100% - ($padding-inline * 2)),
+  $groove-h: f.rem(5),
+  $groove-offset-top: f.rem(60),
+  $groove-shadow: rgba(0, 0, 0, 0.14),
+  $groove-highlight: rgba(255, 255, 255, 0.1),
+  $top: $groove-offset-top,
+  $right: 0,
+  $left: $padding-inline,
+  $bottom: 0
+) {
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+
+    height: $groove-h;
+    width: $width;
+
+    top: $top;
+    right: $right;
+    left: $left;
+    bottom: $bottom;
+
+    padding: 0 $padding-inline;
+
+    background: linear-gradient(
+      to bottom,
+      $groove-shadow 0%,
+      $groove-shadow 50%,
+      $groove-highlight 51%,
+      $groove-highlight 100%
+    );
+
+    pointer-events: none;
+    border-radius: f.rem(2);
+    opacity: 0.95;
+
+
+    @include respond-between(null, lg) {
+      display: none;
+    }
+  }
+}
+
 $breakpoints: (
+  null: 0px,
   sm: 480px,
   md: 768px,
-  lg: 992px,
-  xl: 1200px,
+  lg: 940px
 );
 
 @mixin respond($bp) {
